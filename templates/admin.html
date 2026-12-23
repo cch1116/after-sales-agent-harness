@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>客服审批台</title>
+    <link rel="stylesheet" href="/static/styles.css?v=20261220h" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark">审</span>
+          <span>
+            客服审批台
+            <small>工单队列 · 政策依据 · 人工审批</small>
+          </span>
+        </a>
+        <nav class="nav">
+          <a href="/" id="user-link" hidden>退款申请</a>
+          <a class="active" href="/admin">客服审批台</a>
+          <span class="user-area">
+            <span id="user-name"></span>
+            <button type="button" class="logout-btn" id="logout-btn">退出</button>
+          </span>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div>
+          <span class="eyebrow">人工审批工作台</span>
+          <h1>退款工单审批</h1>
+          <p>
+            查看每笔退款申请的用户说明、订单信息、模型建议和处理轨迹。
+            待审批工单由客服确认后批准或驳回。
+          </p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="refresh-tickets">
+          刷新工单
+        </button>
+      </section>
+
+      <section class="admin-layout">
+        <aside class="card admin-list-card">
+          <div class="card-header">
+            <div>
+              <h2>工单列表</h2>
+              <p id="ticket-count">正在加载…</p>
+            </div>
+          </div>
+          <div class="filter-bar" id="filter-bar">
+            <button type="button" class="filter-btn active" data-status="">
+              全部
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-status="PENDING_APPROVAL"
+            >
+              待审批
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-status="COMPLETED"
+            >
+              已完成
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-status="REJECTED"
+            >
+              已拒绝
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-status="AUTO_CLOSED"
+            >
+              自动关闭
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-status="MANUAL_REVIEW"
+            >
+              人工复核
+            </button>
+          </div>
+          <div class="ticket-list" id="ticket-list">
+            <div class="empty-state">
+              <div>正在加载工单…</div>
+            </div>
+          </div>
+        </aside>
+
+        <article class="card detail-card" id="detail-card">
+          <div class="empty-state">
+            <div>
+              <strong>请选择一张工单</strong>
+              从左侧工单列表中选择需要查看或审批的申请。
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+    <script src="/static/admin.js?v=20261220h"></script>
+  </body>
+</html>

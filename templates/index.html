@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>售后退款中心</title>
+    <link rel="stylesheet" href="/static/styles.css?v=20261220h" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark">售</span>
+          <span>
+            售后退款中心
+            <small>退款申请 · 进度追踪 · 人工审批</small>
+          </span>
+        </a>
+        <nav class="nav">
+          <a class="active" href="/">退款申请</a>
+          <a href="/admin" id="admin-link" hidden>客服审批台</a>
+          <span class="user-area">
+            <span id="user-name"></span>
+            <button type="button" class="logout-btn" id="logout-btn">退出</button>
+          </span>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div>
+          <span class="eyebrow">AI 辅助判断 · 人工审批保障</span>
+          <h1>售后退款，进度看得见</h1>
+          <p>
+            选择需要退款的订单，描述你的问题。系统会核对订单和退款政策，
+            小额符合条件的申请自动处理，大额申请会交由客服人工审批。
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-pill">
+            <strong>智能核验</strong>
+            <span>订单与退款政策</span>
+          </div>
+          <div class="stat-pill">
+            <strong>全程留痕</strong>
+            <span>每一步都可查询</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="user-grid">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>申请售后退款</h2>
+              <p>请选择订单并填写退款原因，带 * 的内容为必填项。</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">
+              <span>选择退款订单 *</span>
+              <span class="field-hint">当前账号：u1</span>
+            </div>
+            <div class="order-options" id="order-options">
+              <div class="order-loading">正在加载你的订单…</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">
+              <label for="message">退款说明 *</label>
+              <span class="field-hint" id="message-count">0 / 300</span>
+            </div>
+            <textarea
+              id="message"
+              maxlength="300"
+              placeholder="例如：商品还没有使用，我想申请退款。"
+            ></textarea>
+            <div class="quick-prompts">
+              <button
+                type="button"
+                class="chip"
+                data-text="商品还没有使用，我想申请退款。"
+                data-order="ORD-1001"
+              >
+                未使用退款
+              </button>
+              <button
+                type="button"
+                class="chip"
+                data-text="团购券已经过期了，还能退款吗？"
+                data-order="ORD-1004"
+              >
+                已过期咨询
+              </button>
+              <button
+                type="button"
+                class="chip"
+                data-text="订单金额较大，我还没有使用，请帮我申请退款。"
+                data-order="ORD-1005"
+              >
+                大额退款
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block" id="submit-btn">
+            提交退款申请
+          </button>
+          <div class="form-error" id="submit-error"></div>
+        </article>
+
+        <aside class="card" id="result-card">
+          <div class="card-header">
+            <div>
+              <h2>本次处理结果</h2>
+              <p>提交申请后，这里会显示当前状态和每一步处理记录。</p>
+            </div>
+          </div>
+          <div class="empty-state" id="result-empty">
+            <div>
+              <strong>还没有提交申请</strong>
+              选择左侧订单并填写退款说明后提交。
+            </div>
+          </div>
+          <div id="result-content" hidden></div>
+        </aside>
+      </section>
+
+      <section class="card recent-card">
+        <div class="card-header">
+          <div>
+            <h2>最近退款申请</h2>
+            <p>点击任意记录可以查看当前处理进度。</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="refresh-recent">
+            刷新
+          </button>
+        </div>
+        <div class="recent-list" id="recent-list">
+          <div class="empty-state">
+            <div>正在加载最近申请…</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card policy-card">
+        <div class="card-header">
+          <div>
+            <h2>退款政策咨询</h2>
+            <p>只读 Skill：只检索并解释退款政策，不会创建工单，也不会修改订单或执行退款。</p>
+          </div>
+        </div>
+        <div class="policy-consult-grid">
+          <div>
+            <textarea
+              id="policy-question"
+              maxlength="300"
+              placeholder="例如：商品还没有使用，可以退款吗？"
+            ></textarea>
+            <div class="quick-prompts policy-prompts">
+              <button type="button" class="chip" data-policy-question="商品还没有使用，可以申请退款吗？">未使用订单</button>
+              <button type="button" class="chip" data-policy-question="团购券已经过期，还能退款吗？">已过期订单</button>
+              <button type="button" class="chip" data-policy-question="退款政策主要有哪些规定？">退款政策</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-block" id="policy-consult-btn" style="margin-top: 13px;">
+              咨询退款政策
+            </button>
+            <div class="form-error" id="policy-error"></div>
+          </div>
+          <div class="policy-answer-box" id="policy-answer-box">
+            <div class="empty-state">
+              <div>
+                <strong>输入你的问题</strong>
+                系统会返回适用政策、原文依据和匹配结果。
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+    <script src="/static/user.js?v=20261220h"></script>
+  </body>
+</html>

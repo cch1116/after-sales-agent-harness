@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>登录 · 售后退款中心</title>
+    <link rel="stylesheet" href="/static/styles.css?v=20261220h" />
+  </head>
+  <body class="login-page">
+    <main class="login-shell">
+      <section class="login-intro">
+        <a class="brand" href="/login">
+          <span class="brand-mark">售</span>
+          <span>
+            售后退款中心
+            <small>退款申请 · 进度追踪 · 人工审批</small>
+          </span>
+        </a>
+        <h1>让每一笔售后申请都有据可查</h1>
+        <p>
+          用户提交退款申请，智能助手核验订单和退款政策；
+          大额退款交由客服人工审批，整个处理过程清晰透明。
+        </p>
+        <div class="login-features">
+          <div class="login-feature">订单与退款政策自动核验</div>
+          <div class="login-feature">大额退款人工审批，过程可恢复</div>
+          <div class="login-feature">全流程审计记录，状态随时可查</div>
+        </div>
+      </section>
+
+      <section class="login-card">
+        <h2>欢迎登录</h2>
+        <p>请输入账号和密码进入对应工作台。</p>
+        <form id="login-form">
+          <div class="login-field">
+            <label>
+              <span>账号</span>
+              <input
+                type="text"
+                id="username"
+                autocomplete="username"
+                placeholder="请输入用户名"
+              />
+            </label>
+          </div>
+          <div class="login-field">
+            <label>
+              <span>密码</span>
+              <input
+                type="password"
+                id="password"
+                autocomplete="current-password"
+                placeholder="请输入密码"
+              />
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="login-btn">
+            登录
+          </button>
+          <div class="form-error" id="login-error"></div>
+        </form>
+
+        <div class="demo-accounts">
+          <h3>演示账号（点击自动填充）</h3>
+          <div class="demo-account-list">
+            <button
+              type="button"
+              class="demo-account"
+              data-username="user1"
+              data-password="user123"
+            >
+              <strong>普通用户：user1 / user123</strong>
+              <span>提交退款申请</span>
+            </button>
+            <button
+              type="button"
+              class="demo-account"
+              data-username="manager"
+              data-password="manager123"
+            >
+              <strong>客服：manager / manager123</strong>
+              <span>进入人工审批台</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="/static/auth.js?v=20261220h"></script>
+  </body>
+</html>
