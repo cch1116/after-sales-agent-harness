@@ -42,7 +42,7 @@ DEEPSEEK_MODEL=deepseek-chat
 
 4. 重启 Uvicorn。
 
-`.env` 已加入 `.gitignore`，不要把 API Key 提交到 GitHub。
+`.env` 已加入 `.gitignore`。
 
 DeepSeek 返回的是结构化退款建议；金额阈值、政策编号校验、人工审批、幂等和退款执行仍由后端 Harness 控制。模型超时、限流、非法 JSON 或政策依据无效时会自动转入人工复核。
 
